@@ -4,24 +4,30 @@ permissions:
   contents: read
 jobs:
   install:
+    name: Install ${{ matrix.version }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+        version: ['v0.4.2', 'v0.5.1', '0.6.1', 'latest']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./
-        id: pinned
+        id: setup
         with:
-          version: 0.6.1
-      - shell: bash
+          version: ${{ matrix.version }}
+          # Always download pinned releases. Exercise the archive cache with latest.
+          cache: ${{ matrix.version == 'latest' && 'true' || 'false' }}
+      - name: Verify installed CLI version
+        shell: bash
         env:
-          TAG: ${{ steps.pinned.outputs.version }}
+          REQUESTED: ${{ matrix.version }}
+          RESOLVED: ${{ steps.setup.outputs.version }}
         run: |
-          test "$TAG" = v0.6.1
-          xbox --version
-      - uses: ./
-        with:
-          cache: 'false'
-      - run: xbox --version
+          if [[ "$REQUESTED" != latest ]]; then
+            test "$RESOLVED" = "v${REQUESTED#v}"
+          fi
+          installed=$(xbox --version | tr -d '\r')
+          echo "Requested $REQUESTED, resolved $RESOLVED, installed $installed"
+          test "$installed" = "${RESOLVED#v}"
