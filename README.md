@@ -22,4 +22,13 @@ The action supports GitHub-hosted Linux x64, Windows x64, and macOS Intel and Ap
 
 Installation requires no Xbox credentials. Commands that access your developer account require separate [Xbox CLI authentication](https://github.com/xbox/cli).
 
-To use this private action in another private repository you own, allow access under this repository’s **Settings → Actions → General → Access**.
+## License
+
+Licensed under either of
+
+- Apache License, Version 2.0
+   ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT license
+   ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
+
+at your option
