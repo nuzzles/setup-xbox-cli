@@ -6,7 +6,6 @@ Install Microsoft's [Xbox Developer CLI](https://github.com/xbox/cli) in a GitHu
 
 ```yaml
 name: Xbox CLI
-on: workflow_dispatch
 
 jobs:
   xbox:
