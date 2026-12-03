@@ -1,5 +1,8 @@
 name: Setup Xbox Developer CLI
 description: Install a verified release of Microsoft's Xbox Developer CLI and add xbox to PATH.
+branding:
+  icon: download
+  color: green
 inputs:
   version:
     description: Release version (for example, v0.6.1 or 0.6.1), or latest.
