@@ -1,0 +1,44 @@
+name: Setup Xbox Developer CLI
+description: Install a verified release of Microsoft's Xbox Developer CLI and add xbox to PATH.
+inputs:
+  version:
+    description: Release version (for example, v0.6.1 or 0.6.1), or latest.
+    default: latest
+  cache:
+    description: Cache the release archive between jobs.
+    default: 'true'
+outputs:
+  version:
+    description: Installed upstream release tag.
+    value: ${{ steps.release.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - id: release
+      shell: bash
+      env:
+        XBOX_VERSION: ${{ inputs.version }}
+        RELEASE_TOKEN: ${{ github.server_url == 'https://github.com' && github.token || '' }}
+      run: |
+        python_cmd=python3
+        if [[ "$RUNNER_OS" == "Windows" ]]; then python_cmd=python; fi
+        "$python_cmd" "$GITHUB_ACTION_PATH/install.py" resolve
+
+    - uses: actions/cache@v4
+      id: archive
+      if: inputs.cache == 'true'
+      with:
+        path: ${{ steps.release.outputs.archive }}
+        key: setup-xbox-cli-zip-${{ steps.release.outputs.sha256 }}
+
+    - shell: bash
+      env:
+        RELEASE_ASSET: ${{ steps.release.outputs.asset }}
+        RELEASE_TAG: ${{ steps.release.outputs.version }}
+        ARCHIVE: ${{ steps.release.outputs.archive }}
+        SHA256: ${{ steps.release.outputs.sha256 }}
+        CACHE_HIT: ${{ steps.archive.outputs.cache-hit }}
+      run: |
+        python_cmd=python3
+        if [[ "$RUNNER_OS" == "Windows" ]]; then python_cmd=python; fi
+        "$python_cmd" "$GITHUB_ACTION_PATH/install.py" install
