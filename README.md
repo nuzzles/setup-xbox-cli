@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: nuzzles/setup-xbox-cli@v1
+      - uses: nuzzles/setup-xbox-cli@v1.0.0
         id: xbox
         with:
           version: latest
